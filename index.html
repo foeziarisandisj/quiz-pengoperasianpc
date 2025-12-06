@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ujian Sistem Operasi</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            color: #667eea;
+            font-size: 32px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .name-input-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .name-input-section label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .name-input-section input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .name-input-section input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .start-btn {
+            background: #667eea;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .start-btn:hover {
+            background: #5568d3;
+        }
+
+        .start-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .quiz-section {
+            display: none;
+        }
+
+        .timer-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .timer-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .timer-display {
+            font-size: 48px;
+            font-weight: 900;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-display.warning {
+            color: #ff6b6b;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .question-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .next-btn {
+            background: #667eea;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .next-btn:hover {
+            background: #5568d3;
+        }
+
+        .next-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .result-section {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .result-section h2 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .result-info {
+            margin: 20px 0;
+        }
+
+        .result-label {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            color: #333;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .score-display {
+            font-size: 72px;
+            font-weight: 900;
+            color: #667eea;
+            margin: 30px 0;
+        }
+
+        .retry-btn {
+            background: #764ba2;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .retry-btn:hover {
+            background: #653a8a;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <div class="header">
+    <h1 id="exam-title">Ujian Sistem Operasi</h1>
+    <p id="instruction-text">Pilih jawaban yang paling tepat untuk setiap pertanyaan</p>
+   </div>
+   <div class="name-input-section" id="name-section"><label for="participant-name">Nama Peserta:</label> <input type="text" id="participant-name" placeholder="Masukkan nama Anda"> <button class="start-btn" id="start-btn" onclick="startQuiz()">Mulai Ujian</button>
+   </div>
+   <div class="quiz-section" id="quiz-section">
+    <div class="timer-section">
+     <div class="timer-label">
+      Sisa Waktu
+     </div>
+     <div class="timer-display" id="timer-display">
+      60
+     </div>
+    </div>
+    <div id="question-container"></div><button class="next-btn" id="next-btn" onclick="nextQuestion()">Soal Berikutnya</button>
+   </div>
+   <div class="result-section" id="result-section">
+    <h2>Hasil Ujian</h2>
+    <div class="result-info">
+     <div class="result-label">
+      Nama Peserta
+     </div>
+     <div class="result-value" id="result-name"></div>
+    </div>
+    <div class="score-display" id="result-score"></div><button class="retry-btn" onclick="retryQuiz()">Ulangi Ujian</button>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            exam_title: "Ujian Sistem Operasi",
+            instruction_text: "Pilih jawaban yang paling tepat untuk setiap pertanyaan",
+            submit_button_text: "Selesai Ujian",
+            primary_color: "#667eea",
+            secondary_color: "#764ba2",
+            background_gradient_start: "#667eea",
+            background_gradient_end: "#764ba2",
+            text_color: "#333333"
+        };
+
+        let config = {};
+        let participantName = '';
+        let shuffledQuestions = [];
+        let userAnswers = [];
+        let currentQuestionIndex = 0;
+        let timer = null;
+        let timeLeft = 60;
+
+        const questions = [
+            {
+                question: "Tombol keyboard untuk membuka Start Menu di Windows adalah?",
+                options: ["Ctrl", "Alt", "Windows Key", "Tab", "Shift"],
+                correct: 2
+            },
+            {
+                question: "Untuk menyalin file atau teks di Windows, kombinasi keyboard yang digunakan adalah?",
+                options: ["Ctrl + V", "Ctrl + C", "Ctrl + X", "Ctrl + Z", "Ctrl + A"],
+                correct: 1
+            },
+            {
+                question: "Recycle Bin di Windows berfungsi untuk?",
+                options: ["Menyimpan file penting", "Tempat sampah sementara file yang dihapus", "Menyimpan aplikasi", "Backup otomatis", "Download file"],
+                correct: 1
+            },
+            {
+                question: "Untuk menempelkan file yang sudah di-copy, kombinasi keyboard yang digunakan adalah?",
+                options: ["Ctrl + C", "Ctrl + V", "Ctrl + X", "Ctrl + P", "Ctrl + S"],
+                correct: 1
+            },
+            {
+                question: "Task Manager di Windows dapat dibuka dengan kombinasi tombol?",
+                options: ["Ctrl + Alt + Del", "Ctrl + Shift + Esc", "Alt + Tab", "Windows + E", "Ctrl + Alt + Esc"],
+                correct: 1
+            },
+            {
+                question: "Windows Explorer dapat dibuka dengan kombinasi tombol?",
+                options: ["Windows + E", "Windows + R", "Windows + D", "Windows + L", "Windows + X"],
+                correct: 0
+            },
+            {
+                question: "Untuk menampilkan Desktop secara cepat, tombol yang digunakan adalah?",
+                options: ["Windows + M", "Windows + D", "Alt + Tab", "Ctrl + D", "Windows + Tab"],
+                correct: 1
+            },
+            {
+                question: "Control Panel di Windows digunakan untuk?",
+                options: ["Bermain game", "Mengatur konfigurasi sistem", "Browsing internet", "Mengedit foto", "Menonton video"],
+                correct: 1
+            },
+            {
+                question: "Untuk mengunci komputer Windows, kombinasi tombol yang digunakan adalah?",
+                options: ["Windows + L", "Ctrl + L", "Alt + L", "Windows + K", "Ctrl + Alt + L"],
+                correct: 0
+            },
+            {
+                question: "File dengan ekstensi .exe di Windows adalah?",
+                options: ["File gambar", "File video", "File executable/program", "File dokumen", "File musik"],
+                correct: 2
+            },
+            {
+                question: "Untuk mencari file atau aplikasi di Windows, tombol yang digunakan adalah?",
+                options: ["Windows + F", "Windows + S", "Ctrl + F", "Alt + F", "Shift + F"],
+                correct: 1
+            },
+            {
+                question: "Screenshot seluruh layar di Windows dapat dilakukan dengan tombol?",
+                options: ["Print Screen", "Ctrl + S", "Alt + S", "Windows + P", "Shift + S"],
+                correct: 0
+            },
+            {
+                question: "Untuk menutup aplikasi yang sedang aktif, kombinasi tombol yang digunakan adalah?",
+                options: ["Ctrl + W", "Alt + F4", "Ctrl + Q", "Esc", "Ctrl + X"],
+                correct: 1
+            },
+            {
+                question: "Disk Cleanup di Windows berfungsi untuk?",
+                options: ["Menghapus virus", "Membersihkan file temporary dan sampah", "Install program", "Backup data", "Defragment disk"],
+                correct: 1
+            },
+            {
+                question: "Untuk membuka Run dialog di Windows, kombinasi tombol yang digunakan adalah?",
+                options: ["Windows + R", "Windows + E", "Ctrl + R", "Alt + R", "Windows + X"],
+                correct: 0
+            },
+            {
+                question: "Notepad di Windows adalah aplikasi untuk?",
+                options: ["Mengedit video", "Mengedit teks sederhana", "Browsing internet", "Mendengar musik", "Melihat gambar"],
+                correct: 1
+            },
+            {
+                question: "Untuk menyimpan file di aplikasi Windows, kombinasi tombol yang digunakan adalah?",
+                options: ["Ctrl + P", "Ctrl + S", "Ctrl + O", "Ctrl + N", "Ctrl + W"],
+                correct: 1
+            },
+            {
+                question: "Paint di Windows adalah aplikasi untuk?",
+                options: ["Mengedit teks", "Menggambar dan mengedit gambar sederhana", "Mendengar musik", "Browsing internet", "Mengirim email"],
+                correct: 1
+            },
+            {
+                question: "Untuk membatalkan aksi terakhir (Undo), kombinasi tombol yang digunakan adalah?",
+                options: ["Ctrl + Y", "Ctrl + Z", "Ctrl + U", "Alt + Z", "Shift + Z"],
+                correct: 1
+            },
+            {
+                question: "Windows Defender adalah?",
+                options: ["Game bawaan Windows", "Program antivirus bawaan Windows", "Browser internet", "Media player", "Email client"],
+                correct: 1
+            },
+            {
+                question: "Untuk mengganti nama file di Windows, tombol keyboard yang digunakan adalah?",
+                options: ["F1", "F2", "F3", "F4", "F5"],
+                correct: 1
+            },
+            {
+                question: "Snipping Tool di Windows digunakan untuk?",
+                options: ["Mengedit video", "Mengambil screenshot area tertentu", "Menghapus file", "Backup data", "Install program"],
+                correct: 1
+            },
+            {
+                question: "Untuk merefresh tampilan folder di Windows, tombol yang digunakan adalah?",
+                options: ["F3", "F4", "F5", "F6", "F7"],
+                correct: 2
+            },
+            {
+                question: "System Properties di Windows dapat dibuka dengan mengetik apa di Run?",
+                options: ["msconfig", "sysdm.cpl", "control", "cmd", "regedit"],
+                correct: 1
+            },
+            {
+                question: "Untuk berpindah antar aplikasi yang terbuka, kombinasi tombol yang digunakan adalah?",
+                options: ["Alt + Tab", "Ctrl + Tab", "Windows + Tab", "Shift + Tab", "Ctrl + Shift"],
+                correct: 0
+            },
+            {
+                question: "Command Prompt di Windows dapat dibuka dengan mengetik apa di Run?",
+                options: ["command", "cmd", "prompt", "dos", "terminal"],
+                correct: 1
+            },
+            {
+                question: "Untuk memilih semua file dalam folder, kombinasi tombol yang digunakan adalah?",
+                options: ["Ctrl + A", "Ctrl + S", "Ctrl + E", "Ctrl + F", "Ctrl + D"],
+                correct: 0
+            },
+            {
+                question: "File dengan ekstensi .docx adalah file dari aplikasi?",
+                options: ["Excel", "PowerPoint", "Word", "Notepad", "Paint"],
+                correct: 2
+            },
+            {
+                question: "Untuk membuka Task View di Windows 10/11, kombinasi tombol yang digunakan adalah?",
+                options: ["Windows + Tab", "Alt + Tab", "Ctrl + Tab", "Windows + T", "Alt + Esc"],
+                correct: 0
+            },
+            {
+                question: "Safe Mode di Windows digunakan untuk?",
+                options: ["Bermain game", "Menjalankan Windows dengan fitur minimal untuk troubleshooting", "Browsing lebih cepat", "Download file", "Install program"],
+                correct: 1
+            }
+        ];
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('participant-name');
+            participantName = nameInput.value.trim();
+            
+            if (!participantName) {
+                const messageDiv = document.createElement('div');
+                messageDiv.style.cssText = 'background: #ff6b6b; color: white; padding: 10px; border-radius: 8px; margin-top: 10px; text-align: center;';
+                messageDiv.textContent = 'Silakan masukkan nama Anda terlebih dahulu';
+                
+                const existingMessage = document.querySelector('.error-message');
+                if (existingMessage) {
+                    existingMessage.remove();
+                }
+                
+                messageDiv.className = 'error-message';
+                nameInput.parentElement.appendChild(messageDiv);
+                
+                setTimeout(() => messageDiv.remove(), 3000);
+                return;
+            }
+
+            shuffledQuestions = shuffleArray(questions);
+            userAnswers = new Array(shuffledQuestions.length).fill(null);
+            currentQuestionIndex = 0;
+            
+            document.getElementById('name-section').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'block';
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestionIndex >= shuffledQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const q = shuffledQuestions[currentQuestionIndex];
+            const shuffledOptions = shuffleArray(q.options.map((opt, idx) => ({ text: opt, originalIndex: idx })));
+            
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+            
+            const questionCard = document.createElement('div');
+            questionCard.className = 'question-card';
+            
+            const questionNumber = document.createElement('div');
+            questionNumber.className = 'question-number';
+            questionNumber.textContent = `Pertanyaan ${currentQuestionIndex + 1} dari 30`;
+            
+            const questionText = document.createElement('div');
+            questionText.className = 'question-text';
+            questionText.textContent = q.question;
+            
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+            
+            shuffledOptions.forEach((option, optIndex) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = 'current-question';
+                radio.value = option.originalIndex;
+                radio.id = `opt${optIndex}`;
+                
+                const label = document.createElement('label');
+                label.htmlFor = `opt${optIndex}`;
+                label.textContent = `${String.fromCharCode(97 + optIndex)}. ${option.text}`;
+                
+                optionDiv.appendChild(radio);
+                optionDiv.appendChild(label);
+                optionsDiv.appendChild(optionDiv);
+            });
+            
+            questionCard.appendChild(questionNumber);
+            questionCard.appendChild(questionText);
+            questionCard.appendChild(optionsDiv);
+            container.appendChild(questionCard);
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentQuestionIndex === shuffledQuestions.length - 1) {
+                nextBtn.textContent = 'Selesai Ujian';
+            } else {
+                nextBtn.textContent = 'Soal Berikutnya';
+            }
+
+            startTimer();
+        }
+
+        function startTimer() {
+            timeLeft = 60;
+            const timerDisplay = document.getElementById('timer-display');
+            timerDisplay.textContent = timeLeft;
+            timerDisplay.classList.remove('warning');
+
+            if (timer) {
+                clearInterval(timer);
+            }
+
+            timer = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = timeLeft;
+
+                if (timeLeft <= 10) {
+                    timerDisplay.classList.add('warning');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function nextQuestion() {
+            const selectedOption = document.querySelector('input[name="current-question"]:checked');
+            
+            if (selectedOption) {
+                userAnswers[currentQuestionIndex] = parseInt(selectedOption.value);
+            }
+
+            clearInterval(timer);
+            currentQuestionIndex++;
+            showQuestion();
+        }
+
+        function showResults() {
+            clearInterval(timer);
+            
+            let correctCount = 0;
+            
+            shuffledQuestions.forEach((q, index) => {
+                if (userAnswers[index] === q.correct) {
+                    correctCount++;
+                }
+            });
+            
+            const score = Math.round((correctCount / shuffledQuestions.length) * 100);
+            
+            document.getElementById('result-name').textContent = participantName;
+            document.getElementById('result-score').textContent = score;
+            
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('result-section').style.display = 'block';
+        }
+
+        function retryQuiz() {
+            if (timer) {
+                clearInterval(timer);
+            }
+            
+            document.getElementById('participant-name').value = '';
+            document.getElementById('result-section').style.display = 'none';
+            document.getElementById('name-section').style.display = 'block';
+            participantName = '';
+            shuffledQuestions = [];
+            userAnswers = [];
+            currentQuestionIndex = 0;
+            timeLeft = 60;
+        }
+
+        async function onConfigChange(newConfig) {
+            document.getElementById('exam-title').textContent = newConfig.exam_title || defaultConfig.exam_title;
+            document.getElementById('instruction-text').textContent = newConfig.instruction_text || defaultConfig.instruction_text;
+            document.getElementById('submit-button').textContent = newConfig.submit_button_text || defaultConfig.submit_button_text;
+
+            const primaryColor = newConfig.primary_color || defaultConfig.primary_color;
+            const secondaryColor = newConfig.secondary_color || defaultConfig.secondary_color;
+            const bgGradientStart = newConfig.background_gradient_start || defaultConfig.background_gradient_start;
+            const bgGradientEnd = newConfig.background_gradient_end || defaultConfig.background_gradient_end;
+            const textColor = newConfig.text_color || defaultConfig.text_color;
+
+            document.body.style.background = `linear-gradient(135deg, ${bgGradientStart} 0%, ${bgGradientEnd} 100%)`;
+            
+            document.querySelectorAll('.header h1, .result-section h2, .score-display, .question-number').forEach(el => {
+                el.style.color = primaryColor;
+            });
+            
+            document.querySelectorAll('.start-btn, .submit-btn').forEach(el => {
+                el.style.background = primaryColor;
+            });
+            
+            document.querySelectorAll('.retry-btn').forEach(el => {
+                el.style.background = secondaryColor;
+            });
+
+            document.querySelectorAll('.question-text, .result-value, .option label').forEach(el => {
+                el.style.color = textColor;
+            });
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (cfg) => ({
+                    recolorables: [
+                        {
+                            get: () => cfg.background_gradient_start || defaultConfig.background_gradient_start,
+                            set: (value) => {
+                                cfg.background_gradient_start = value;
+                                window.elementSdk.setConfig({ background_gradient_start: value });
+                            }
+                        },
+                        {
+                            get: () => cfg.background_gradient_end || defaultConfig.background_gradient_end,
+                            set: (value) => {
+                                cfg.background_gradient_end = value;
+                                window.elementSdk.setConfig({ background_gradient_end: value });
+                            }
+                        },
+                        {
+                            get: () => cfg.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                cfg.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => cfg.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                cfg.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        },
+                        {
+                            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => {
+                                cfg.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (cfg) => new Map([
+                    ["exam_title", cfg.exam_title || defaultConfig.exam_title],
+                    ["instruction_text", cfg.instruction_text || defaultConfig.instruction_text],
+                    ["submit_button_text", cfg.submit_button_text || defaultConfig.submit_button_text]
+                ])
+            });
+
+            config = window.elementSdk.config;
+            onConfigChange(config);
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a9a762a046a70ac',t:'MTc2NTAxMDI0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
